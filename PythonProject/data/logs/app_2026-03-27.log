@@ -1,0 +1,59 @@
+2026-03-27 19:42:37 | INFO     | app.utils.logger:setup_logger:58 - Logger initialized: level=INFO, log_file=data\logs\app_{time:YYYY-MM-DD}.log
+2026-03-27 19:42:37 | INFO     | app.services.llm_service:_init_client:31 - Initializing LLM client: provider=qwen, model=qwen-plus
+2026-03-27 19:42:39 | INFO     | app.services.llm_service:_init_client:60 - LLM client initialized successfully for qwen
+2026-03-27 19:42:39 | INFO     | app.services.llm_service:chat:115 - Sending chat request with 2 messages
+2026-03-27 19:42:41 | INFO     | app.services.llm_service:chat:117 - Chat response received: 86 chars
+2026-03-27 19:44:34 | INFO     | app.utils.logger:setup_logger:58 - Logger initialized: level=INFO, log_file=data\logs\app_{time:YYYY-MM-DD}.log
+2026-03-27 19:44:34 | INFO     | app.services.llm_service:_init_client:31 - Initializing LLM client: provider=qwen, model=qwen-plus
+2026-03-27 19:44:36 | INFO     | app.services.llm_service:_init_client:60 - LLM client initialized successfully for qwen
+2026-03-27 19:44:36 | INFO     | app.services.llm_service:chat:115 - Sending chat request with 2 messages
+2026-03-27 19:44:38 | INFO     | app.services.llm_service:chat:117 - Chat response received: 86 chars
+2026-03-27 19:46:54 | INFO     | app.utils.logger:setup_logger:58 - Logger initialized: level=INFO, log_file=data\logs\app_{time:YYYY-MM-DD}.log
+2026-03-27 19:46:54 | INFO     | app.services.llm_service:_init_client:31 - Initializing LLM client: provider=qwen, model=qwen-plus
+2026-03-27 19:46:55 | INFO     | app.services.llm_service:_init_client:60 - LLM client initialized successfully for qwen
+2026-03-27 19:48:13 | INFO     | app.services.llm_service:chat:115 - Sending chat request with 1 messages
+2026-03-27 19:48:15 | INFO     | app.services.llm_service:chat:117 - Chat response received: 101 chars
+2026-03-27 19:51:43 | INFO     | app.utils.logger:setup_logger:58 - Logger initialized: level=INFO, log_file=data\logs\app_{time:YYYY-MM-DD}.log
+2026-03-27 19:51:43 | INFO     | app.services.llm_service:_init_client:31 - Initializing LLM client: provider=qwen, model=qwen-plus
+2026-03-27 19:51:44 | INFO     | app.services.llm_service:_init_client:60 - LLM client initialized successfully for qwen
+2026-03-27 19:52:37 | INFO     | app.utils.logger:setup_logger:58 - Logger initialized: level=INFO, log_file=data\logs\app_{time:YYYY-MM-DD}.log
+2026-03-27 19:52:37 | INFO     | app.services.llm_service:_init_client:31 - Initializing LLM client: provider=qwen, model=qwen-plus
+2026-03-27 19:52:38 | INFO     | app.services.llm_service:_init_client:60 - LLM client initialized successfully for qwen
+2026-03-27 19:52:57 | INFO     | app.services.llm_service:chat:115 - Sending chat request with 1 messages
+2026-03-27 19:53:12 | INFO     | app.services.llm_service:chat:117 - Chat response received: 905 chars
+2026-03-27 20:00:05 | INFO     | app.utils.logger:setup_logger:58 - Logger initialized: level=INFO, log_file=data\logs\app_{time:YYYY-MM-DD}.log
+2026-03-27 20:00:05 | INFO     | app.services.llm_service:_init_client:31 - Initializing LLM client: provider=qwen, model=qwen-plus
+2026-03-27 20:00:06 | INFO     | app.services.llm_service:_init_client:60 - LLM client initialized successfully for qwen
+2026-03-27 20:00:06 | INFO     | app.services.context_service:__init__:23 - Context service initialized. Sessions dir: data\sessions
+2026-03-27 20:00:42 | INFO     | app.services.llm_service:chat:115 - Sending chat request with 1 messages
+2026-03-27 20:01:34 | INFO     | app.services.llm_service:chat:117 - Chat response received: 3083 chars
+2026-03-27 20:01:34 | INFO     | app.services.context_service:save_context:75 - Saved context for session: c2f2f0fb-6501-4f35-89d8-8b14d5342e5d, messages: 2
+2026-03-27 20:01:34 | INFO     | app.services.context_service:update_context:141 - Updated session c2f2f0fb-6501-4f35-89d8-8b14d5342e5d with 2 new messages
+2026-03-27 20:03:35 | INFO     | app.services.llm_service:chat:115 - Sending chat request with 3 messages
+2026-03-27 20:05:11 | INFO     | app.services.llm_service:chat:117 - Chat response received: 5679 chars
+2026-03-27 20:05:11 | INFO     | app.services.context_service:save_context:75 - Saved context for session: c2f2f0fb-6501-4f35-89d8-8b14d5342e5d, messages: 4
+2026-03-27 20:05:11 | INFO     | app.services.context_service:update_context:141 - Updated session c2f2f0fb-6501-4f35-89d8-8b14d5342e5d with 2 new messages
+2026-03-27 20:12:14 | INFO     | app.utils.logger:setup_logger:58 - Logger initialized: level=INFO, log_file=data\logs\app_{time:YYYY-MM-DD}.log
+2026-03-27 20:12:14 | INFO     | app.services.llm_service:_init_client:31 - Initializing LLM client: provider=qwen, model=qwen-plus
+2026-03-27 20:12:15 | INFO     | app.services.llm_service:_init_client:60 - LLM client initialized successfully for qwen
+2026-03-27 20:12:15 | INFO     | app.services.ppt_generator:__init__:25 - PPT Generator initialized. Output dir: data\uploads\generated
+2026-03-27 20:12:15 | INFO     | app.services.ppt_generator:generate:192 - Generating PPT for requirement: 做一个勾股定理的课件，重点是证明过程，适合初中生，风格活泼...
+2026-03-27 20:12:15 | INFO     | app.services.llm_service:chat:115 - Sending chat request with 2 messages
+2026-03-27 20:12:38 | INFO     | app.services.llm_service:chat:117 - Chat response received: 1752 chars
+2026-03-27 20:12:38 | INFO     | app.services.ppt_generator:_generate_outline:59 - Generated outline: 探索神奇的直角三角形！
+2026-03-27 20:15:59 | INFO     | app.utils.logger:setup_logger:58 - Logger initialized: level=INFO, log_file=data\logs\app_{time:YYYY-MM-DD}.log
+2026-03-27 20:15:59 | INFO     | app.services.llm_service:_init_client:31 - Initializing LLM client: provider=qwen, model=qwen-plus
+2026-03-27 20:16:00 | INFO     | app.services.llm_service:_init_client:60 - LLM client initialized successfully for qwen
+2026-03-27 20:16:00 | INFO     | app.services.ppt_generator:__init__:25 - PPT Generator initialized. Output dir: data\uploads\generated
+2026-03-27 20:16:00 | INFO     | app.services.ppt_generator:generate:191 - Generating PPT for requirement: 做一个勾股定理的课件，重点是证明过程，适合初中生，风格活泼...
+2026-03-27 20:16:00 | INFO     | app.services.llm_service:chat:115 - Sending chat request with 2 messages
+2026-03-27 20:16:23 | INFO     | app.services.llm_service:chat:117 - Chat response received: 1937 chars
+2026-03-27 20:16:23 | INFO     | app.services.ppt_generator:_generate_outline:59 - Generated outline: 探索神奇的直角三角形！
+2026-03-27 20:16:23 | INFO     | app.services.ppt_generator:generate:220 - PPT generated successfully: 探索神奇的直角三角形_20260327_201623.pptx
+2026-03-27 20:22:39 | INFO     | app.utils.logger:setup_logger:58 - Logger initialized: level=INFO, log_file=data\logs\app_{time:YYYY-MM-DD}.log
+2026-03-27 20:22:39 | INFO     | app.services.llm_service:_init_client:31 - Initializing LLM client: provider=qwen, model=qwen-plus
+2026-03-27 20:22:40 | INFO     | app.services.llm_service:_init_client:60 - LLM client initialized successfully for qwen
+2026-03-27 20:22:40 | INFO     | app.services.context_service:__init__:23 - Context service initialized. Sessions dir: data\sessions
+2026-03-27 20:22:40 | INFO     | app.services.llm_service:_init_client:31 - Initializing LLM client: provider=qwen, model=qwen-plus
+2026-03-27 20:22:40 | INFO     | app.services.llm_service:_init_client:60 - LLM client initialized successfully for qwen
+2026-03-27 20:22:40 | INFO     | app.services.ppt_generator:__init__:25 - PPT Generator initialized. Output dir: data\uploads\generated

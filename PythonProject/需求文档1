@@ -1,0 +1,52 @@
+backend-part1-ai-core/
+├── app/
+│ ├── init.py
+│ ├── config.py
+│ ├── services/
+│ │ ├── init.py
+│ │ ├── llm_service.py
+│ │ ├── embedding_service.py
+│ │ ├── vector_db_service.py
+│ │ ├── asr_service.py
+│ │ ├── vision_service.py
+│ │ ├── context_service.py
+│ │ ├── animation_service.py
+│ │ ├── game_service.py
+│ │ └── file_parsers/
+│ │ ├── init.py
+│ │ ├── pdf_parser.py
+│ │ ├── docx_parser.py
+│ │ ├── pptx_parser.py
+│ │ ├── image_parser.py
+│ │ └── video_parser.py
+│ ├── core/
+│ │ ├── init.py
+│ │ ├── rag_retriever.py
+│ │ ├── multimodal_processor.py
+│ │ ├── intent_extractor.py
+│ │ ├── quality_checker.py
+│ │ └── feedback_analyzer.py
+│ └── utils/
+│ ├── init.py
+│ ├── file_utils.py
+│ ├── text_utils.py
+│ └── logger.py
+├── data/
+│ ├── uploads/
+│ ├── knowledge_base/
+│ │ ├── raw/
+│ │ ├── processed/
+│ │ │ └── chunks/
+│ │ └── index/
+│ └── sessions/
+├── scripts/
+│ └── init_knowledge_base.py
+├── tests/
+│ ├── init.py
+│ ├── test_services/
+│ │ └── init.py
+│ └── test_core/
+│ └── init.py
+├── requirements.txt
+├── .env.example
+└── README.md

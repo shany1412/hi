@@ -1,0 +1,577 @@
+一、项目概述
+1.1 项目背景
+本项目是"多模态AI互动式教学智能体"的核心基础设施层，负责封装所有AI相关能力，为上层业务逻辑提供统一、稳定、高效的AI服务接口。该底座是整个系统的"发动机"，支撑起意图理解、知识检索、多模态处理、课件生成等核心功能。
+
+1.2 项目目标
+封装大语言模型调用，支持多厂商切换
+
+实现本地知识库的RAG（检索增强生成）能力
+
+提供多模态文件解析服务（PDF、Word、PPT、图片、视频）
+
+支持教学要素的结构化提取
+
+提供动画脚本和互动游戏生成能力
+
+支持课件质量检查和修改意见分析
+
+1.3 技术栈
+类别	技术选型
+编程语言	Python 3.10+
+Web框架	FastAPI（仅用于内部服务，可选）
+大模型框架	LangChain
+大模型提供商	OpenAI（GPT-4）、智谱（GLM-4）、通义千问（Qwen-Max）
+向量化模型	OpenAI Embeddings / BAAI/bge-large-zh
+向量数据库	FAISS
+语音识别	Whisper
+文件解析	PyPDF2、python-docx、python-pptx、OpenCV、Pillow
+动画生成	Manim（可选）
+二、功能需求
+2.1 大语言模型服务（LLM Service）
+需求ID	REQ-LLM-01
+需求名称	统一LLM调用接口
+优先级	P0（最高）
+功能点：
+
+支持多种LLM提供商：OpenAI、智谱AI、通义千问
+
+提供 chat(messages) 方法，接收消息列表返回文本响应
+
+提供 chat_with_json(messages) 方法，强制返回JSON格式
+
+实现自动重试机制（网络失败时重试2-3次）
+
+支持配置温度、max_tokens等参数
+
+输入示例：
+
+python
+messages = [
+    {"role": "system", "content": "你是一个教学助手"},
+    {"role": "user", "content": "请解释勾股定理"}
+]
+输出示例：
+
+text
+"勾股定理是直角三角形中，两条直角边的平方和等于斜边的平方..."
+验收标准：
+
+能够成功调用OpenAI GPT-4并返回响应
+
+切换配置到智谱GLM-4后，调用成功
+
+网络异常时自动重试，不抛出异常
+
+chat_with_json() 返回有效的JSON对象
+
+2.2 向量化服务（Embedding Service）
+需求ID	REQ-EMB-01
+需求名称	文本向量化
+优先级	P0
+功能点：
+
+支持OpenAI Embedding API（text-embedding-3-small）
+
+支持本地Embedding模型（BAAI/bge-large-zh）
+
+提供 embed_text(text) 单文本向量化
+
+提供 embed_batch(texts) 批量向量化
+
+验收标准：
+
+单文本向量化成功，返回正确维度向量
+
+批量向量化效率高于循环单次调用
+
+相同文本输入，向量值稳定
+
+2.3 向量数据库服务（Vector DB Service）
+需求ID	REQ-VDB-01
+需求名称	向量存储与检索
+优先级	P0
+功能点：
+
+使用FAISS作为向量存储引擎
+
+提供 add_texts(texts, embeddings, metadata) 添加数据
+
+提供 search(query_embedding, top_k) 相似度检索
+
+提供 save_index(path) 和 load_index(path) 持久化
+
+验收标准：
+
+能够添加1000+条文本并正常检索
+
+检索结果按相似度排序
+
+索引保存后能正确加载
+
+2.4 文件解析器（File Parsers）
+需求ID	REQ-PAR-01
+需求名称	多模态文件解析
+优先级	P0
+支持格式：
+
+格式	解析器	功能
+PDF	pdf_parser.py	提取全部文本、按页提取、元数据
+Word (.docx)	docx_parser.py	提取文本、表格内容
+PPT (.pptx)	pptx_parser.py	提取每页文本、备注
+图片 (.jpg/.png)	image_parser.py	OCR识别文字、图片描述
+视频 (.mp4/.avi)	video_parser.py	抽帧、关键帧描述
+验收标准：
+
+PDF文件能正确提取文字
+
+Word文档能保留段落结构
+
+PPT能提取每页内容
+
+图片能OCR识别文字
+
+视频能提取关键帧并生成描述
+
+2.5 RAG检索器（RAG Retriever）
+需求ID	REQ-RAG-01
+需求名称	知识库检索增强
+优先级	P0
+功能点：
+
+接收查询文本，自动向量化并检索
+
+返回检索到的文本片段和来源
+
+提供 retrieve_with_context() 返回拼接好的上下文
+
+支持动态添加内容到知识库
+
+验收标准：
+
+检索结果与查询语义相关
+
+支持中英文混合查询
+
+检索响应时间 < 1秒（1000条数据）
+
+2.6 多模态处理器（Multimodal Processor）
+需求ID	REQ-MMP-01
+需求名称	多模态处理协调
+优先级	P0
+功能点：
+
+根据文件扩展名自动选择解析器
+
+对视频/图片额外调用视觉模型生成描述
+
+支持记录用户提供的参考说明
+
+验收标准：
+
+能正确识别文件类型并调用对应解析器
+
+视频文件能生成视觉描述
+
+错误文件类型返回友好提示
+
+2.7 语音识别服务（ASR Service）
+需求ID	REQ-ASR-01
+需求名称	语音转文字
+优先级	P1
+功能点：
+
+支持OpenAI Whisper API
+
+支持本地Whisper模型
+
+支持多语言识别（中文、英文）
+
+验收标准：
+
+中文语音识别准确率 > 90%
+
+支持常见音频格式（wav、mp3、m4a）
+
+本地模型响应时间 < 5秒
+
+2.8 知识库初始化脚本（Init Knowledge Base）
+需求ID	REQ-INIT-01
+需求名称	知识库初始化
+优先级	P0
+功能点：
+
+遍历 data/knowledge_base/raw/ 目录
+
+调用文件解析器提取文本
+
+文本切片（chunk_size=500, overlap=50）
+
+批量向量化并存入向量库
+
+保存索引到 data/knowledge_base/index/
+
+运行方式：
+
+bash
+python scripts/init_knowledge_base.py
+python scripts/init_knowledge_base.py --force  # 强制重建
+验收标准：
+
+能正确处理 raw 目录下的所有文件
+
+切片后的文本保留来源信息
+
+生成的索引能被 VectorDBService 正常加载
+
+2.9 对话上下文管理服务（Context Service） 🆕
+需求ID	REQ-CTX-01
+需求名称	对话上下文管理
+优先级	P1
+来源	图片1："多轮对话能力，形成完整的课件共创闭环"
+功能点：
+
+提供 save_context(session_id, messages) 保存对话历史
+
+提供 get_context(session_id) 获取历史
+
+提供 update_context(session_id, new_messages) 更新
+
+提供 clear_context(session_id) 清除
+
+支持会话过期自动清理（可选）
+
+数据存储：
+
+data/sessions/{session_id}.json
+
+验收标准：
+
+能保存和读取对话历史
+
+支持多轮对话的增量更新
+
+会话超时自动清理
+
+2.10 教学要素提取器（Intent Extractor） 🆕
+需求ID	REQ-INT-01
+需求名称	结构化教学要素提取
+优先级	P0
+来源	图片1："结构化提取教学要素（知识点清单、逻辑顺序、重点难点）"
+功能点：
+
+提供 extract_teaching_elements(text) 方法
+
+提取以下要素：
+
+教学目标（teaching_objectives）
+
+知识点清单（knowledge_points）
+
+逻辑顺序（teaching_logic）
+
+重点难点（key_difficulties）
+
+风格偏好（style_preference）
+
+目标受众（target_audience）
+
+输入示例：
+
+text
+教师输入："我想做一个勾股定理的课件，重点是证明过程，难点是理解定理的应用。风格活泼一点，适合初中生。"
+输出示例：
+
+json
+{
+    "teaching_objectives": "理解勾股定理的证明方法和应用",
+    "knowledge_points": ["定理内容", "证明过程", "应用举例"],
+    "teaching_logic": "从历史引入 → 定理内容 → 证明方法 → 应用举例 → 课堂练习",
+    "key_difficulties": {
+        "key": "证明过程",
+        "difficulty": "理解定理的应用场景"
+    },
+    "style_preference": "活泼、适合初中生",
+    "target_audience": "初中生"
+}
+验收标准：
+
+能正确提取教学要素
+
+输出格式稳定，JSON可解析
+
+支持中文输入
+
+2.11 质量检查器（Quality Checker） 🆕
+需求ID	REQ-GEN-01
+需求名称	课件生成质量检查
+优先级	P1
+来源	图片4："逻辑层次清晰，内容符合要求"、"图文并茂"
+功能点：
+
+提供 check_logic_structure(ppt_content) 检查逻辑层次
+
+提供 check_content_relevance(content, intent) 检查内容相关性
+
+提供 check_image_text_balance(ppt_content) 检查图文比例
+
+返回质量评分和改进建议
+
+输出示例：
+
+json
+{
+    "score": 85,
+    "issues": [
+        {"type": "logic", "message": "缺少目录页", "severity": "high"},
+        {"type": "image", "message": "第3页缺少配图", "severity": "medium"}
+    ],
+    "suggestions": [
+        "建议添加目录页，使结构更清晰",
+        "第3页可添加示意图辅助理解"
+    ]
+}
+验收标准：
+
+能检测到逻辑缺失（如没有目录页）
+
+能检测内容与教学目标的偏离
+
+返回具体的改进建议
+
+2.12 动画与游戏生成服务（Animation & Game Service） 🆕
+需求ID	REQ-OUT-01
+需求名称	多样化输出格式支持
+优先级	P1
+来源	图片4："HTML5、GIF、MP4"
+功能点：
+
+提供 generate_animation_script(knowledge_point) 生成动画脚本（Manim格式）
+
+提供 render_animation(script) 渲染动画（可选，需要 Manim 环境）
+
+提供 generate_game_html(knowledge_point) 生成互动游戏HTML
+
+提供 export_format(content, format) 导出指定格式
+
+游戏生成示例：
+
+python
+game_html = game_service.generate_game_html("勾股定理")
+# 返回可独立运行的HTML文件内容
+验收标准：
+
+能生成简单的 Manim 动画脚本
+
+能生成可运行的 HTML5 问答游戏
+
+支持导出为 HTML、GIF、MP4（至少一种）
+
+2.13 修改意见分析器（Feedback Analyzer） 🆕
+需求ID	REQ-ITER-01
+需求名称	修改意见理解与差异分析
+优先级	P1
+来源	图片1："修改意见调整，调整后标准格式导出"
+功能点：
+
+提供 analyze_feedback(feedback, current_courseware) 分析修改意见
+
+识别修改的目标（页面、元素、内容）
+
+识别修改的类型（替换、删除、添加、调整顺序）
+
+返回结构化的修改指令
+
+输入示例：
+
+python
+feedback = "把第二页的图片换成更生动的"
+输出示例：
+
+json
+{
+    "target_type": "page",
+    "target_index": 2,
+    "element_type": "image",
+    "operation": "replace",
+    "instruction": "换成更生动的图片",
+    "confidence": 0.92
+}
+验收标准：
+
+能正确识别修改目标（页面、段落、图片等）
+
+能正确识别操作类型
+
+置信度低于阈值时标记需要进一步澄清
+
+三、非功能需求
+3.1 性能要求
+指标	要求
+LLM首次响应时间	< 5秒
+单文本向量化时间	< 500ms
+相似度检索时间	< 1秒（10万条数据）
+文件解析时间	PDF < 3秒，视频 < 10秒
+知识库初始化时间	视资料量而定
+3.2 可靠性要求
+指标	要求
+API可用性	> 99%
+异常处理	所有外部调用必须有try-catch
+日志记录	关键操作记录INFO日志，异常记录ERROR日志
+重试机制	网络类操作自动重试2次
+3.3 可扩展性要求
+新增LLM提供商只需在 llm_service.py 添加
+
+新增文件格式只需在 file_parsers/ 添加解析器
+
+支持更换向量数据库（FAISS → Chroma/Milvus）
+
+3.4 安全性要求
+API密钥存储在 .env 文件，不提交到代码仓库
+
+用户上传文件按session_id隔离存储
+
+敏感信息不记录到日志
+
+四、接口定义（供Part2调用）
+4.1 直接导入方式（推荐）
+python
+# 基础服务
+from backend_part1_ai_core.services.llm_service import LLMService
+from backend_part1_ai_core.services.embedding_service import EmbeddingService
+from backend_part1_ai_core.services.vector_db_service import VectorDBService
+from backend_part1_ai_core.services.context_service import ContextService
+from backend_part1_ai_core.services.animation_service import AnimationService
+from backend_part1_ai_core.services.game_service import GameService
+
+# 核心逻辑
+from backend_part1_ai_core.core.rag_retriever import RAGRetriever
+from backend_part1_ai_core.core.multimodal_processor import MultimodalProcessor
+from backend_part1_ai_core.core.intent_extractor import IntentExtractor
+from backend_part1_ai_core.core.quality_checker import QualityChecker
+from backend_part1_ai_core.core.feedback_analyzer import FeedbackAnalyzer
+4.2 HTTP API方式（可选）
+如需独立部署，可以提供以下内部API：
+
+接口	方法	用途
+/internal/llm/chat	POST	LLM对话
+/internal/llm/json	POST	LLM返回JSON
+/internal/embedding	POST	文本向量化
+/internal/rag/retrieve	POST	知识检索
+/internal/file/parse	POST	文件解析
+/internal/intent/extract	POST	教学要素提取
+/internal/quality/check	POST	质量检查
+/internal/game/generate	POST	游戏生成
+/internal/feedback/analyze	POST	修改意见分析
+/health	GET	健康检查
+五、目录结构
+text
+backend-part1-ai-core/
+├── app/
+│   ├── __init__.py
+│   ├── config.py                         # 配置管理
+│   │
+│   ├── services/                         # AI能力封装
+│   │   ├── __init__.py
+│   │   ├── llm_service.py                # 大语言模型
+│   │   ├── embedding_service.py          # 向量化服务
+│   │   ├── vector_db_service.py          # 向量数据库
+│   │   ├── asr_service.py                # 语音识别
+│   │   ├── vision_service.py             # 图像/视频理解
+│   │   ├── context_service.py            # 🆕 对话上下文管理
+│   │   ├── animation_service.py          # 🆕 动画生成服务
+│   │   ├── game_service.py               # 🆕 小游戏生成服务
+│   │   └── file_parsers/                 # 文件解析器
+│   │       ├── __init__.py
+│   │       ├── pdf_parser.py
+│   │       ├── docx_parser.py
+│   │       ├── pptx_parser.py
+│   │       ├── image_parser.py
+│   │       └── video_parser.py
+│   │
+│   ├── core/                             # AI核心逻辑
+│   │   ├── __init__.py
+│   │   ├── rag_retriever.py              # RAG检索
+│   │   ├── multimodal_processor.py       # 多模态处理协调
+│   │   ├── intent_extractor.py           # 🆕 教学要素提取器
+│   │   ├── quality_checker.py            # 🆕 质量检查器
+│   │   └── feedback_analyzer.py          # 🆕 修改意见分析器
+│   │
+│   └── utils/                            # 工具函数
+│       ├── __init__.py
+│       ├── file_utils.py
+│       ├── text_utils.py                 # 文本切片
+│       └── logger.py
+│
+├── data/                                 # 数据存储
+│   ├── uploads/                          # 用户上传文件
+│   │   └── {session_id}/
+│   ├── knowledge_base/                   # 本地知识库
+│   │   ├── raw/                          # 原始资料
+│   │   ├── processed/                    # 处理后数据
+│   │   │   └── chunks/                   # 文本切片
+│   │   └── index/                        # 向量索引
+│   └── sessions/                         # 🆕 对话历史存储
+│       └── {session_id}.json
+│
+├── scripts/                              # 工具脚本
+│   └── init_knowledge_base.py            # 知识库初始化
+│
+├── requirements.txt                      # 依赖管理
+├── .env                                  # 环境变量
+└── README.md                             # 使用说明
+六、验收测试用例
+测试用例1：LLM服务
+python
+def test_llm_service():
+    llm = LLMService()
+    response = llm.chat([{"role": "user", "content": "1+1等于几？"}])
+    assert "2" in response
+测试用例2：RAG检索
+python
+def test_rag_retrieve():
+    rag = RAGRetriever()
+    results = rag.retrieve("什么是勾股定理", top_k=3)
+    assert len(results) > 0
+    assert "勾股" in results[0]["text"]
+测试用例3：教学要素提取
+python
+def test_intent_extract():
+    extractor = IntentExtractor()
+    result = extractor.extract_teaching_elements(
+        "做一个勾股定理课件，重点是证明过程，风格活泼"
+    )
+    assert "勾股定理" in result["knowledge_points"]
+    assert result["key_difficulties"]["key"] == "证明过程"
+测试用例4：修改意见分析
+python
+def test_feedback_analyzer():
+    analyzer = FeedbackAnalyzer()
+    result = analyzer.analyze_feedback(
+        "把第二页的图片换成更生动的",
+        current_courseware
+    )
+    assert result["target_index"] == 2
+    assert result["operation"] == "replace"
+测试用例5：游戏生成
+python
+def test_game_generation():
+    game_service = GameService()
+    game_html = game_service.generate_game_html("勾股定理")
+    assert "<html>" in game_html
+    assert "游戏" in game_html or "question" in game_html
+七、交付物清单
+序号	交付物	说明
+1	完整代码	按目录结构组织
+2	requirements.txt	所有依赖
+3	.env.example	环境变量模板
+4	README.md	使用说明和API文档
+5	测试报告	功能测试结果
+6	示例知识库	data/knowledge_base/raw/ 下的示例资料
+八、风险与应对
+风险	影响	应对措施
+OpenAI API 不稳定	服务不可用	支持多厂商切换，实现重试机制
+本地模型性能不足	响应慢	采用API优先，本地模型作为备选
+向量库数据量大	检索变慢	使用FAISS索引优化，考虑分片
+文件格式兼容性	解析失败	增加异常处理，返回友好提示
+动画渲染环境复杂	无法生成视频	先支持脚本生成，渲染作为可选功能
+修改意见理解偏差	修改错误	返回置信度，低置信度时请求澄清

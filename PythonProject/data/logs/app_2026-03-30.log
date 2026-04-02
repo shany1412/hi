@@ -1,0 +1,7 @@
+2026-03-30 17:03:43 | INFO     | app.utils.logger:setup_logger:58 - Logger initialized: level=INFO, log_file=data\logs\app_{time:YYYY-MM-DD}.log
+2026-03-30 17:03:43 | INFO     | app.services.llm_service:_init_client:31 - Initializing LLM client: provider=qwen, model=qwen-plus
+2026-03-30 17:03:48 | INFO     | app.services.llm_service:_init_client:60 - LLM client initialized successfully for qwen
+2026-03-30 17:03:48 | INFO     | app.services.context_service:__init__:23 - Context service initialized. Sessions dir: data\sessions
+2026-03-30 17:03:48 | INFO     | app.services.llm_service:_init_client:31 - Initializing LLM client: provider=qwen, model=qwen-plus
+2026-03-30 17:03:48 | INFO     | app.services.llm_service:_init_client:60 - LLM client initialized successfully for qwen
+2026-03-30 17:03:48 | INFO     | app.services.ppt_generator:__init__:25 - PPT Generator initialized. Output dir: data\uploads\generated
