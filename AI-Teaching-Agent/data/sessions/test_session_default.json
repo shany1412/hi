@@ -1,0 +1,38 @@
+{
+  "session_id": "test_session_default",
+  "messages": [
+    {
+      "role": "user",
+      "content": "帮我生成一个教学勾股定理的教学ppt",
+      "timestamp": null
+    },
+    {
+      "role": "assistant",
+      "content": "信息收集完成！您可以确认需求并开始生成课件。",
+      "timestamp": null
+    }
+  ],
+  "confirmed_requirements": {
+    "topic": "离散数学（命题逻辑）",
+    "knowledge_points": [
+      "命题定义",
+      "逻辑连接词",
+      "真值表",
+      "命题推理"
+    ],
+    "teaching_logic": "从基础概念到推理方法",
+    "key_points": [
+      "命题真值",
+      "逻辑等价",
+      "推理规则"
+    ],
+    "difficult_points": [
+      "量词逻辑",
+      "自然推理系统"
+    ],
+    "duration": "45分钟",
+    "style": "学术极简风",
+    "interactive_design": "课堂小练习"
+  },
+  "pending_questions": []
+}

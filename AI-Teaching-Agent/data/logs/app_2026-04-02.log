@@ -1,0 +1,42 @@
+2026-04-02 23:02:43 | INFO     | app.utils.logger:setup_logger:58 - Logger initialized: level=INFO, log_file=data\logs\app_{time:YYYY-MM-DD}.log
+2026-04-02 23:02:43 | INFO     | app.services.llm_service:_init_client:31 - Initializing LLM client: provider=openai, model=gpt-4
+2026-04-02 23:02:45 | INFO     | app.services.llm_service:_init_client:60 - LLM client initialized successfully for openai
+2026-04-02 23:02:45 | INFO     | app.services.llm_service:_init_client:31 - Initializing LLM client: provider=openai, model=gpt-4
+2026-04-02 23:02:45 | INFO     | app.services.llm_service:_init_client:60 - LLM client initialized successfully for openai
+2026-04-02 23:02:45 | INFO     | app.services.ppt_generator:__init__:25 - PPT Generator initialized. Output dir: data\uploads\generated
+2026-04-02 23:02:45 | INFO     | app.services.embedding_service:_init_client:60 - Initializing embedding client: provider=openai
+2026-04-02 23:02:46 | INFO     | app.services.embedding_service:_init_client:96 - Embedding client initialized: provider=openai, model=text-embedding-3-small, dimension=1536
+2026-04-02 23:02:46 | INFO     | app.services.vector_db_service:__init__:63 - VectorDB service initialized with dimension=1536
+2026-04-02 23:02:49 | INFO     | app.utils.logger:setup_logger:58 - Logger initialized: level=INFO, log_file=data\logs\app_{time:YYYY-MM-DD}.log
+2026-04-02 23:02:49 | INFO     | app.services.llm_service:_init_client:31 - Initializing LLM client: provider=openai, model=gpt-4
+2026-04-02 23:02:51 | INFO     | app.services.llm_service:_init_client:60 - LLM client initialized successfully for openai
+2026-04-02 23:02:51 | INFO     | app.services.llm_service:_init_client:31 - Initializing LLM client: provider=openai, model=gpt-4
+2026-04-02 23:02:51 | INFO     | app.services.llm_service:_init_client:60 - LLM client initialized successfully for openai
+2026-04-02 23:02:51 | INFO     | app.services.ppt_generator:__init__:25 - PPT Generator initialized. Output dir: data\uploads\generated
+2026-04-02 23:02:51 | INFO     | app.services.embedding_service:_init_client:60 - Initializing embedding client: provider=openai
+2026-04-02 23:02:53 | INFO     | app.services.embedding_service:_init_client:96 - Embedding client initialized: provider=openai, model=text-embedding-3-small, dimension=1536
+2026-04-02 23:02:53 | INFO     | app.services.vector_db_service:__init__:63 - VectorDB service initialized with dimension=1536
+2026-04-02 23:02:57 | INFO     | app.utils.logger:setup_logger:58 - Logger initialized: level=INFO, log_file=data\logs\app_{time:YYYY-MM-DD}.log
+2026-04-02 23:02:57 | INFO     | app.services.llm_service:_init_client:31 - Initializing LLM client: provider=openai, model=gpt-4
+2026-04-02 23:02:59 | INFO     | app.services.llm_service:_init_client:60 - LLM client initialized successfully for openai
+2026-04-02 23:03:18 | INFO     | app.utils.logger:setup_logger:58 - Logger initialized: level=INFO, log_file=data\logs\app_{time:YYYY-MM-DD}.log
+2026-04-02 23:03:18 | INFO     | app.services.llm_service:_init_client:31 - Initializing LLM client: provider=openai, model=gpt-4
+2026-04-02 23:03:20 | INFO     | app.services.llm_service:_init_client:60 - LLM client initialized successfully for openai
+2026-04-02 23:03:20 | INFO     | app.services.context_service:__init__:23 - Context service initialized. Sessions dir: data\sessions
+2026-04-02 23:03:20 | INFO     | app.services.llm_service:_init_client:31 - Initializing LLM client: provider=openai, model=gpt-4
+2026-04-02 23:03:20 | INFO     | app.services.llm_service:_init_client:60 - LLM client initialized successfully for openai
+2026-04-02 23:03:20 | INFO     | app.services.ppt_generator:__init__:25 - PPT Generator initialized. Output dir: data\uploads\generated
+2026-04-02 23:04:09 | INFO     | app.utils.logger:setup_logger:58 - Logger initialized: level=INFO, log_file=data\logs\app_{time:YYYY-MM-DD}.log
+2026-04-02 23:04:09 | INFO     | app.services.llm_service:_init_client:31 - Initializing LLM client: provider=openai, model=gpt-4
+2026-04-02 23:04:11 | INFO     | app.services.llm_service:_init_client:60 - LLM client initialized successfully for openai
+2026-04-02 23:04:11 | INFO     | app.services.context_service:__init__:23 - Context service initialized. Sessions dir: data\sessions
+2026-04-02 23:04:11 | INFO     | app.services.llm_service:_init_client:31 - Initializing LLM client: provider=openai, model=gpt-4
+2026-04-02 23:04:11 | INFO     | app.services.llm_service:_init_client:60 - LLM client initialized successfully for openai
+2026-04-02 23:04:11 | INFO     | app.services.ppt_generator:__init__:25 - PPT Generator initialized. Output dir: data\uploads\generated
+2026-04-02 23:04:45 | INFO     | app.utils.logger:setup_logger:58 - Logger initialized: level=INFO, log_file=data\logs\app_{time:YYYY-MM-DD}.log
+2026-04-02 23:04:45 | INFO     | app.services.llm_service:_init_client:31 - Initializing LLM client: provider=openai, model=gpt-4
+2026-04-02 23:04:47 | INFO     | app.services.llm_service:_init_client:60 - LLM client initialized successfully for openai
+2026-04-02 23:04:47 | INFO     | app.services.context_service:__init__:23 - Context service initialized. Sessions dir: data\sessions
+2026-04-02 23:04:47 | INFO     | app.services.llm_service:_init_client:31 - Initializing LLM client: provider=openai, model=gpt-4
+2026-04-02 23:04:47 | INFO     | app.services.llm_service:_init_client:60 - LLM client initialized successfully for openai
+2026-04-02 23:04:47 | INFO     | app.services.ppt_generator:__init__:25 - PPT Generator initialized. Output dir: data\uploads\generated
